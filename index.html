@@ -214,8 +214,8 @@ svg.i{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stro
    <div id="done">
     <div class="sc" style="font-size:46px">Terima kasih!</div>
     <p id="doneTx" style="margin:4px 0 12px"></p>
-    <a class="btn" id="wa" href="#">Hantar melalui WhatsApp</a>
-    <p style="font-size:15px;font-style:italic;margin:10px 0 0">Tekan butang di atas untuk hantar jawapan kepada tuan rumah.</p>
+    <a class="btn o" id="wa" href="#">Maklumkan juga melalui WhatsApp</a>
+    <p style="font-size:14px;font-style:italic;margin:10px 0 0">Jawapan anda sudah sampai kepada tuan rumah. WhatsApp hanyalah pilihan.</p>
    </div>
   </div>
  </div></section>
@@ -328,8 +328,18 @@ const showMine=(n,t)=>{$('#wish').innerHTML=`<div class="sc" style="font-size:ca
 /* rsvp */
 let att='Hadir';
 $('#seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;att=b.dataset.v;for(const x of $('#seg').children)x.setAttribute('aria-pressed',x===b);$('#bil').disabled=att!=='Hadir'};
-$('#f').onsubmit=e=>{e.preventDefault();const n=$('#nm').value.trim();if(!n){$('#err').style.display='block';$('#nm').focus();return}
+/* RSVP goes straight into the hosts' Google Form (and its Sheet) */
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSfPAGR-mv7mdT2LRd3a0w5H6pme4vcTWFx1DUYd2EX9zIsr6w/formResponse';
+const sendForm=d=>{const q=new URLSearchParams({'entry.1284678781':d.n,'entry.1833248565':d.a==='Hadir'?'Hadir':'Tidak Hadir','entry.1870612911':d.b,'entry.733502094':d.t,'entry.259499289':d.u});
+ return fetch(FORM,{method:'POST',mode:'no-cors',body:q}).catch(()=>{ // fallback: plain form post into a hidden frame
+  let fr=document.getElementById('rsvpFrame');if(!fr){fr=document.createElement('iframe');fr.name=fr.id='rsvpFrame';fr.hidden=true;document.body.appendChild(fr)}
+  const f=document.createElement('form');f.action=FORM;f.method='POST';f.target='rsvpFrame';f.hidden=true;
+  for(const[k,v]of q){const i=document.createElement('input');i.name=k;i.value=v;f.appendChild(i)}document.body.appendChild(f);f.submit();f.remove()})};
+let sending=false;
+$('#f').onsubmit=async e=>{e.preventDefault();if(sending)return;const n=$('#nm').value.trim();if(!n){$('#err').style.display='block';$('#nm').focus();return}
  $('#err').style.display='none';const u=$('#uc').value.trim(),b=$('#bil').value,t=$('#tel').value.trim();
+ const sb=$('#f').querySelector('[type=submit]'),lbl=sb.textContent;sending=true;sb.disabled=true;sb.textContent='Menghantar…';
+ try{await sendForm({n,a:att,b:att==='Hadir'?(parseInt(b)||1):0,t,u})}finally{sending=false;sb.disabled=false;sb.textContent=lbl}
  const msg=`Assalamualaikum. Pengesahan kehadiran Walimatulurus Alif & Suzy:\nNama: ${n}\nKehadiran: ${att}${att==='Hadir'?'\nBilangan: '+b:''}${t?'\nTelefon: '+t:''}${u?'\nUcapan: '+u:''}`;
  $('#wa').href='https://wa.me/'+HOST+'?text='+encodeURIComponent(msg);
  $('#doneTx').textContent=att==='Hadir'?`${n}, kami nantikan kehadiran anda (${b}).`:`${n}, terima kasih atas makluman dan doa anda.`;
