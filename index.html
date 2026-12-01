@@ -343,7 +343,7 @@ $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText('164192095746
 
 /* contacts */
 const ico={wa:'<svg class="i" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 19Z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2Z"/></svg>',tel:'<svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>'};
-const cts=[['Afiqah','Belah lelaki','011-2402 4886'],['Aliah','Belah lelaki','011-2402 0773'],['Suzy','Belah perempuan','017-889 2397'],['Aira','Belah perempuan','011-6856 8429']];
+const cts=[['Afiqah','Wakil pihak lelaki','011-2402 4886'],['Aliah','Wakil pihak lelaki','011-2402 0773'],['Suzy','Wakil pihak perempuan','017-889 2397'],['Aira','Wakil pihak perempuan','011-6856 8429']];
 const wa=d=>'6'+d.replace(/\D/g,'');
 $('#cts').innerHTML=cts.map(c=>`<div class="ct"><div><b class="b">${esc(c[0])}</b><small>${esc(c[1])}<br><span style="white-space:nowrap">${esc(c[2])}</span></small></div><a class="ic" href="https://wa.me/${wa(c[2])}" aria-label="WhatsApp ${esc(c[0])}">${ico.wa}</a><a class="ic f" href="tel:+${wa(c[2])}" aria-label="Telefon ${esc(c[0])}">${ico.tel}</a></div>`).join('');
 
