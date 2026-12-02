@@ -232,7 +232,7 @@ body.statik .page{background:transparent;box-shadow:none;position:relative;z-ind
 <canvas id="fx"></canvas>
 <div class="latar" id="latarB" aria-hidden="true"></div><div class="latar" id="latarA" aria-hidden="true"></div>
 <audio id="bgm" src="audio/lagu.mp3" loop preload="auto"></audio>
-<div id="intro" aria-label="Pembukaan jemputan">
+<div id="intro" aria-label="Pembukaan jemputan" style="display:none">
  <div class="fit" id="walk"><img src="img/walkway.webp" alt="Laluan bermawar menuju pintu putih"></div>
  <img class="cur" id="curL" src="img/songket-kiri.webp" alt="">
  <img class="cur" id="curR" src="img/songket-kanan.webp" alt="">
@@ -575,6 +575,9 @@ const fr=()=>{if(!I.isConnected)return;x.clearRect(0,0,c.width,c.height);for(con
  d.innerHTML=`<a href="https://www.tiktok.com/@${h}" target="_blank" rel="noopener" aria-label="Kad oleh ${(C.nama||'@'+h).replace(/[<>&"]/g,'')} di TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 3c.3 2.2 1.7 3.8 3.9 4v3.1c-1.4.1-2.7-.3-3.9-1.1v6.4c0 3.6-2.8 6-6.1 6-3.4 0-6-2.6-6-5.9 0-3.6 3.1-6.3 6.8-5.8v3.2c-1.8-.5-3.6.8-3.6 2.6 0 1.5 1.2 2.7 2.8 2.7 1.7 0 2.9-1.2 2.9-3.2V3Z"/></svg></a>`;
  const a=d.firstChild;a.append(document.createTextNode(`Kad oleh ${C.nama||'@'+h}`));host.appendChild(d)};
  const s=document.createElement('script');s.src='/kad/kredit.js';s.onload=put;document.head.appendChild(s);put()}
+
+/* walkway opening switched off at the couple's request: the door is the first screen */
+document.getElementById('intro')?.remove();
 </script>
 </body>
 </html>
