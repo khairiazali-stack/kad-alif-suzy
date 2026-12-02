@@ -247,7 +247,7 @@ body.statik .page{background:transparent;box-shadow:none;position:relative;z-ind
   <div class="late">
    <div class="sc nm">Alif<i>&amp;</i>Suzy</div>
    <div class="cap dt">Ahad · 18 April 2027</div>
-   <div class="guest"><div><small>Khas untuk</small><b id="guest">Tetamu Istimewa</b></div></div>
+   <div class="guest" style="display:none"><div><small>Khas untuk</small><b id="guest"></b></div></div>
    <button id="enter" type="button"><span>Sila Masuk</span></button>
   </div>
  </div>
@@ -525,7 +525,7 @@ $('#open').onclick=openCard;$('.door').addEventListener('click',e=>{if(e.target!
 const I=$('#intro'),W=$('#walk'),cL=$('#curL'),cR=$('#curR'),V=[$('#v1'),$('#v2'),$('#v3')];
 try{let g=(new URLSearchParams(location.search).get('untuk')||decodeURIComponent((location.hash||'').slice(1))).replace(/[-_+]+/g,' ').trim().slice(0,40);
  if(g&&!/^(jemputan|lokasi|aturcara|rsvp|salam|hubungi)$/i.test(g))$('#guest').textContent=g}catch(_){}
-if($('#guest').textContent==='Tetamu Istimewa')$('#intro .guest').style.display='none';
+if($('#guest').textContent)$('#intro .guest').style.display='';
 /*fit*/
 const fitIn=(el,box,max,min=6)=>{let f=max;el.style.fontSize=f+'px';while(f>min&&el.scrollWidth>box){f-=.25;el.style.fontSize=f+'px'}};
 const fitAll=()=>{const g=$('#intro .guest>div');if(g){const w=g.clientWidth;fitIn($('#guest'),w,22);fitIn(g.querySelector('small'),w*.86,9)}
