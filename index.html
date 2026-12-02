@@ -525,6 +525,7 @@ $('#open').onclick=openCard;$('.door').addEventListener('click',e=>{if(e.target!
 const I=$('#intro'),W=$('#walk'),cL=$('#curL'),cR=$('#curR'),V=[$('#v1'),$('#v2'),$('#v3')];
 try{let g=(new URLSearchParams(location.search).get('untuk')||decodeURIComponent((location.hash||'').slice(1))).replace(/[-_+]+/g,' ').trim().slice(0,40);
  if(g&&!/^(jemputan|lokasi|aturcara|rsvp|salam|hubungi)$/i.test(g))$('#guest').textContent=g}catch(_){}
+if($('#guest').textContent==='Tetamu Istimewa')$('#intro .guest').style.display='none';
 /*fit*/
 const fitIn=(el,box,max,min=6)=>{let f=max;el.style.fontSize=f+'px';while(f>min&&el.scrollWidth>box){f-=.25;el.style.fontSize=f+'px'}};
 const fitAll=()=>{const g=$('#intro .guest>div');if(g){const w=g.clientWidth;fitIn($('#guest'),w,22);fitIn(g.querySelector('small'),w*.86,9)}
@@ -565,6 +566,15 @@ const fr=()=>{if(!I.isConnected)return;x.clearRect(0,0,c.width,c.height);for(con
  x.fillStyle=`rgba(214,168,74,${a})`;x.beginPath();x.arc(g.x+Math.sin(g.p)*5,g.y,g.r,0,6.28);x.fill()}if(!still)requestAnimationFrame(fr)};fr();
 }
 }
+
+/* maker's credit: one shared file so every card updates together */
+{const put=()=>{const C=window.KREDIT;if(!C||!C.tiktok||document.querySelector('.kredit'))return;
+ const h=String(C.tiktok).replace(/^@/,'').replace(/[^\w.]/g,'');if(!h)return;
+ const host=document.querySelector('main .s:last-of-type .cx');if(!host)return;
+ const d=document.createElement('div');d.className='kredit';
+ d.innerHTML=`<a href="https://www.tiktok.com/@${h}" target="_blank" rel="noopener" aria-label="Kad oleh ${(C.nama||'@'+h).replace(/[<>&"]/g,'')} di TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 3c.3 2.2 1.7 3.8 3.9 4v3.1c-1.4.1-2.7-.3-3.9-1.1v6.4c0 3.6-2.8 6-6.1 6-3.4 0-6-2.6-6-5.9 0-3.6 3.1-6.3 6.8-5.8v3.2c-1.8-.5-3.6.8-3.6 2.6 0 1.5 1.2 2.7 2.8 2.7 1.7 0 2.9-1.2 2.9-3.2V3Z"/></svg></a>`;
+ const a=d.firstChild;a.append(document.createTextNode(`Kad oleh ${C.nama||'@'+h}`));host.appendChild(d)};
+ const s=document.createElement('script');s.src='/kad/kredit.js';s.onload=put;document.head.appendChild(s);put()}
 </script>
 </body>
 </html>
