@@ -158,9 +158,70 @@ svg.i{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .rv .cx{opacity:0;transform:translateY(18px);transition:opacity 1s .2s,transform 1s .2s}
 .rv.vis .cx{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv .cx{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* intro film: monogram, songket curtains, walkway, then the rose door */
+#intro{position:fixed;inset:0;z-index:30;container-type:size;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#fffdf8,#f7ece2 60%,#ecdccd);transition:opacity 1.6s,visibility 0s 1.6s}
+#intro.gone{opacity:0;visibility:hidden;pointer-events:none}
+#intro .fit{position:absolute;left:50%;top:50%;height:max(100%,calc(min(100vw,480px)*1672/941));aspect-ratio:941/1672;transform:translate(-50%,-50%)}
+#walk{opacity:0;transform-origin:50.2% 34%;backface-visibility:hidden;will-change:transform,opacity}
+#walk img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cur{position:absolute;top:-2%;height:104%;width:auto;will-change:transform,opacity;filter:drop-shadow(0 8px 24px #7a152733)}
+#curL{left:0;transform-origin:0 0}#curR{right:0;transform-origin:100% 0}
+#intro .hero{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 22px;transition:opacity 1.2s,transform 1.6s}
+#intro.go .hero{opacity:0;transform:translateY(-30px);pointer-events:none}
+#intro .mono{width:min(64%,300px);filter:drop-shadow(0 6px 14px #9c6b1e40);opacity:0;transform:scale(.86);animation:monoIn 2.6s cubic-bezier(.2,.7,.2,1) .3s forwards}
+@keyframes monoIn{60%{opacity:1}to{opacity:1;transform:none}}
+#intro .shine{position:absolute;left:50%;top:50%;width:70%;aspect-ratio:1;transform:translate(-50%,-62%);border-radius:50%;background:radial-gradient(#fff6dc,#fff6dc00 65%);opacity:0;animation:fadeIn 3s 1s forwards;pointer-events:none}
+#intro .late{opacity:0;animation:fadeIn 1.4s 2.2s forwards}
+@keyframes fadeIn{to{opacity:1}}
+#intro .nm{font-size:clamp(46px,14cqw,60px);margin-top:10px}
+#intro .nm i{font:italic 600 .5em "Cormorant Garamond",serif;color:var(--g3);margin:0 .15em;vertical-align:.25em}
+#intro .dt{font-size:13px;margin:2px 0 10px}
+#intro .guest{position:relative;display:block;margin:0 auto;width:min(37vw,155px);aspect-ratio:1607/888;background:url(img/kerawang-panjang.webp) 0 0/100% 100% no-repeat;filter:drop-shadow(0 6px 14px #9c6b1e33)}
+#intro .guest>div{position:absolute;left:13%;right:13%;top:31%;bottom:28%;display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1.05}
+#intro .guest small{display:block;font:700 6.5px Cinzel,serif;letter-spacing:.18em;color:var(--g3);white-space:nowrap}
+#intro .guest b{display:block;font-size:16px;font-weight:700;color:var(--bur2);white-space:nowrap}
+#enter{display:block;margin:6px auto 0;width:min(28vw,115px);aspect-ratio:1525/974;padding:0;border:0;background:url(img/kerawang-ketupat.webp) 0 0/100% 100% no-repeat;color:var(--bur2);font:700 9px Cinzel,serif;letter-spacing:.08em;white-space:nowrap;cursor:pointer;animation:pulseE 2.4s ease-in-out infinite}
+@keyframes pulseE{0%,100%{filter:drop-shadow(0 4px 10px #9c6b1e40)}50%{filter:drop-shadow(0 0 14px #e2b458e6)}}
+#enter:active{transform:scale(.97)}
+#enter span{display:inline-block}
+#enter:focus-visible,#skipI:focus-visible{outline:3px solid var(--g3);outline-offset:3px}
+.vt{position:absolute;top:calc(50% - .16*max(100%,min(100vw,480px)*1672/941));left:50%;width:var(--fw);margin-left:calc(var(--fw)/-2);translate:0 -50%;text-align:center;opacity:0;will-change:opacity,transform;filter:drop-shadow(0 10px 22px #7a152726)}
+.vt p{margin:0;font-size:clamp(14.5px,4.3vw,17px);line-height:1.38;color:var(--ink);text-shadow:0 0 6px #fffdfb,0 0 12px #fffdfb}
+.vt .b{color:var(--bur2)}
+.vt .ar{color:var(--g3);line-height:1.5;text-shadow:0 0 8px #fffdfb}
+.vt .cap{font-size:10.5px;color:var(--g3);margin-top:6px;letter-spacing:.16em;text-shadow:0 0 6px #fffdfb}
+/* ketupat frame: natural shape, text inside its middle */
+.vt.k{--fw:min(98vw,470px);aspect-ratio:1525/974;background:url(img/kerawang-ketupat.webp) 0 0/100% 100% no-repeat}
+.vt.k .in{position:absolute;left:16%;right:16%;top:33%;bottom:34%;display:flex;flex-direction:column;justify-content:center}
+.vt.k .tr{position:absolute;left:0;right:0;top:100%;margin-top:6px;font-style:italic;font-weight:600;color:var(--bur2);text-shadow:0 0 6px #fffdfb,0 0 14px #fffdfb,0 0 22px #fffdfb}
+.vt.k .ar{font-size:clamp(26px,8vw,36px);line-height:1.2;padding-bottom:4px}
+.vt.k p{font-size:clamp(13.5px,3.9vw,16px);line-height:1.3}
+/* long frame: top and bottom kept whole, the straight middle row stretches with the text */
+.vt.p{--fw:min(96vw,460px);--q:calc(var(--fw)/1607);border-style:solid;border-width:calc(486*var(--q)) 0 calc(401*var(--q));border-image:url(img/kerawang-panjang.webp) 486 0 401 fill/calc(486*var(--q)) 0 calc(401*var(--q)) stretch}
+.vt.p .in{margin:calc(-196*var(--q)) 13% calc(-138*var(--q));padding:0 2%}
+#skipI{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top));min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #c9993e99;background:#fffdfbcc;color:var(--bur2);font:600 10px Cinzel,serif;letter-spacing:.18em;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .6s;z-index:2}
+#intro.go #skipI{opacity:1;visibility:visible}
+#light{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(ellipse 60% 45% at 50% 45%,#fff,#fffdf8 55%,#fbf3ea)}
+#introFx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#intro .mono,#intro .late,#intro .shine{animation:none;opacity:1;transform:none}}
+/* static frame: the frame stays still, the details scroll inside it */
+:root{--uu:calc(min(100vw,480px)/941)}
+.latar{display:none;position:fixed;top:0;left:50%;width:min(100vw,480px);height:100dvh;transform:translateX(-50%);box-sizing:border-box;border-style:solid;border-width:calc(330*var(--uu)) 0 calc(240*var(--uu));pointer-events:none}
+#latarB{z-index:0;border-image:url(img/bg.webp) 330 0 240 fill/calc(330*var(--uu)) 0 calc(240*var(--uu)) stretch}
+#latarA{z-index:3;border-image:url(img/bingkai-atas.webp) 330 0 240 fill/calc(330*var(--uu)) 0 calc(240*var(--uu)) stretch}
+body.statik .latar{display:block}
+body.statik .s{background:none;aspect-ratio:auto;min-height:calc(100dvh - 330*var(--uu));display:flex;align-items:center;scroll-snap-align:center;z-index:1}
+body.statik .cx{position:relative;inset:auto!important;top:auto!important;bottom:auto!important;width:73.2%;margin:0 auto;padding:calc(30*var(--uu)) 0}
+html:has(body.statik:not(.locked)){scroll-snap-type:y proximity}
+body.statik .page{background:transparent;box-shadow:none;position:relative;z-index:1;padding-top:calc(150*var(--uu));padding-bottom:calc(200*var(--uu))}
+.kredit{margin-top:calc(26*var(--u,0.42px));display:flex;justify-content:center}
+.kredit a{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 12px 0 9px;border-radius:999px;background:#ffffffcc;border:1px solid #e3c88f;color:#6b4a2a;font:600 9.5px Cinzel,serif;letter-spacing:.1em;text-decoration:none;text-shadow:none;opacity:.9}
+.kredit a:focus-visible{outline:2px solid #c9993e;outline-offset:2px}
+.kredit svg{width:13px;height:13px;fill:currentColor}
 </style>
 </head>
-<body class="locked">
+<body class="locked statik">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
  <linearGradient id="bw1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e3ad"/><stop offset=".55" stop-color="#d4a446"/><stop offset="1" stop-color="#9c6b1e"/></linearGradient>
  <linearGradient id="bw2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f7d3d8"/><stop offset="1" stop-color="#d98a97"/></linearGradient>
@@ -169,7 +230,30 @@ svg.i{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 </defs></svg>
 <div id="bf" aria-hidden="true"></div>
 <canvas id="fx"></canvas>
+<div class="latar" id="latarB" aria-hidden="true"></div><div class="latar" id="latarA" aria-hidden="true"></div>
 <audio id="bgm" src="audio/lagu.mp3" loop preload="auto"></audio>
+<div id="intro" aria-label="Pembukaan jemputan">
+ <div class="fit" id="walk"><img src="img/walkway.webp" alt="Laluan bermawar menuju pintu putih"></div>
+ <img class="cur" id="curL" src="img/songket-kiri.webp" alt="">
+ <img class="cur" id="curR" src="img/songket-kanan.webp" alt="">
+ <div id="light"></div>
+ <canvas id="introFx"></canvas>
+ <div class="vt p" id="v1"><div class="in"><div class="ar" lang="ar" style="font-size:clamp(24px,7vw,30px)">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div><p style="font-style:italic">Dengan nama Allah Yang Maha Pemurah lagi Maha Penyayang</p></div></div>
+ <div class="vt p" id="v2"><div class="in"><p style="font-style:italic">Dengan penuh kesyukuran ke hadrat Ilahi,</p><p class="b" style="margin-top:6px">kami mempersilakan anda melangkah masuk ke majlis penyatuan dua hati</p></div></div>
+ <div class="vt p" id="v3"><div class="in"><p style="font-style:italic">“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan dari jenismu sendiri, supaya kamu merasa tenteram kepadanya, dan dijadikan-Nya di antara kamu rasa kasih dan sayang.”</p><div class="cap">Surah Ar-Rum · Ayat 21</div></div></div>
+ <div class="hero">
+  <div class="shine"></div>
+  <img class="mono" src="img/mono-as.webp" alt="Monogram A &amp; S">
+  <div class="late">
+   <div class="sc nm">Alif<i>&amp;</i>Suzy</div>
+   <div class="cap dt">Ahad · 18 April 2027</div>
+   <div class="guest"><div><small>Khas untuk</small><b id="guest">Tetamu Istimewa</b></div></div>
+   <button id="enter" type="button"><span>Sila Masuk</span></button>
+  </div>
+ </div>
+ <button id="skipI" type="button">Langkau ›</button>
+</div>
+
 
 <div id="cover" aria-label="Pintu jemputan">
  <div class="frame"><div class="burst"></div><div class="door">
@@ -435,6 +519,51 @@ const closeCard=()=>{if(!opened)return;
  setTimeout(()=>{cvr.classList.remove('closing');opened=false},4400)};
 $('#closeBtn').onclick=closeCard;
 $('#open').onclick=openCard;$('.door').addEventListener('click',e=>{if(e.target!==$('#open'))openCard()});
+
+/* intro film */
+{
+const I=$('#intro'),W=$('#walk'),cL=$('#curL'),cR=$('#curR'),V=[$('#v1'),$('#v2'),$('#v3')];
+try{let g=(new URLSearchParams(location.search).get('untuk')||decodeURIComponent((location.hash||'').slice(1))).replace(/[-_+]+/g,' ').trim().slice(0,40);
+ if(g&&!/^(jemputan|lokasi|aturcara|rsvp|salam|hubungi)$/i.test(g))$('#guest').textContent=g}catch(_){}
+/*fit*/
+const fitIn=(el,box,max,min=6)=>{let f=max;el.style.fontSize=f+'px';while(f>min&&el.scrollWidth>box){f-=.25;el.style.fontSize=f+'px'}};
+const fitAll=()=>{const g=$('#intro .guest>div');if(g){const w=g.clientWidth;fitIn($('#guest'),w,22);fitIn(g.querySelector('small'),w*.86,9)}
+ const e=$('#enter');if(e)fitIn(e.firstChild,e.clientWidth*.6,14)};
+document.fonts&&document.fonts.ready.then(fitAll);fitAll();addEventListener('resize',fitAll);
+const E=t=>t*t*(3-2*t);
+const kf=(t,K)=>{if(t<=K[0][0])return K[0][1];for(let i=1;i<K.length;i++)if(t<=K[i][0]){const[a,va]=K[i-1],[b,vb]=K[i];return va+(vb-va)*E((t-a)/(b-a))}return K.at(-1)[1]};
+// [seconds, value]; flat stretches are holds for reading
+const T={
+ curIn:[[0,0],[.3,0],[2.2,1]],              // curtains sweep in to close
+ curOut:[[3,0],[5.6,1]],                    // curtains part
+ curFade:[[5.6,1],[7.5,0]],
+ walkO:[[2.6,0],[4.6,1]],
+ v1:[[5.8,0],[6.6,1],[9.4,1],[10,0]],
+ v2:[[10.4,0],[11.2,1],[14,1],[14.6,0]],
+ v3:[[15,0],[15.8,1],[20.6,1],[21.2,0]],
+ end:[[21.6,0],[23.8,1]]
+};
+const END=24.2;
+const zoom=t=>t<5.6?kf(t,[[3,1.12],[5.6,1]]):Math.exp(Math.log(2.6)*(.5-.5*Math.cos(Math.PI*Math.min(1,(t-5.6)/18.4))));
+const draw=t=>{const ci=kf(t,T.curIn),co=kf(t,T.curOut);
+ cL.style.transform=`translateX(${-75+ci*55-co*70}%)`;cR.style.transform=`translateX(${75-ci*55+co*70}%)`;
+ cL.style.opacity=cR.style.opacity=t<3?1:kf(t,T.curFade);
+ W.style.opacity=kf(t,T.walkO);W.style.transform=`translate3d(-50%,-50%,0) scale(${zoom(t).toFixed(4)})`;
+ V.forEach((v,i)=>{const K=T['v'+(i+1)],o=kf(t,K),l=Math.min(1,Math.max(0,(t-K[0][0])/(K.at(-1)[0]-K[0][0])));v.style.opacity=o;v.style.transform=`scale(${(.9+.16*l).toFixed(4)})`});
+ $('#light').style.opacity=kf(t,T.end)};
+draw(0);
+let t0=0,run=false,fin=false;
+const finish=()=>{if(fin)return;fin=true;run=false;I.classList.add('gone');setTimeout(()=>I.remove(),1700)};
+const loop=now=>{if(!run)return;if(!t0)t0=now;const t=(now-t0)/1000;draw(t);if(t>=END)finish();else requestAnimationFrame(loop)};
+$('#enter').onclick=()=>{if(run||fin)return;startM();I.classList.add('go');if(still){finish();return}run=true;requestAnimationFrame(loop)};
+$('#skipI').onclick=finish;
+/* gold glints on the intro */
+const c=$('#introFx'),x=c.getContext('2d');let G=[];
+const rs=()=>{const r=devicePixelRatio||1;c.width=innerWidth*r;c.height=innerHeight*r;G=Array.from({length:34},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:(1+Math.random()*2.2)*r,p:Math.random()*6.28,v:(.15+Math.random()*.35)*r}))};
+rs();addEventListener('resize',rs);
+const fr=()=>{if(!I.isConnected)return;x.clearRect(0,0,c.width,c.height);for(const g of G){g.p+=.03;g.y-=g.v;if(g.y<-10)g.y=c.height+10;const a=.25+.45*Math.max(0,Math.sin(g.p));
+ x.fillStyle=`rgba(214,168,74,${a})`;x.beginPath();x.arc(g.x+Math.sin(g.p)*5,g.y,g.r,0,6.28);x.fill()}if(!still)requestAnimationFrame(fr)};fr();
+}
 }
 </script>
 </body>
